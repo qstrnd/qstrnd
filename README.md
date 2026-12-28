@@ -3,6 +3,7 @@
 ### Blog Posts
 
 <!-- POSTS:START -->
+<p><a href="https://iakovlev.blog/posts/fighting-fraud-on-ios-with-apple-devicecheck/"><picture><source media="(max-width: 600px)" srcset="./resources/tiles/post-1-small.svg"><img src="./resources/tiles/post-1.svg" width="50%" alt="Fighting Fraud on iOS with Apple DeviceCheck, Jan 26, 2026"></picture></a><a href="https://iakovlev.blog/posts/effective-learning/"><picture><source media="(max-width: 600px)" srcset="./resources/tiles/post-2-small.svg"><img src="./resources/tiles/post-2.svg" width="50%" alt="Effective Learning, Feb 19, 2025"></picture></a><a href="https://iakovlev.blog/posts/geeky-macos-setup-for-productivity/"><picture><source media="(max-width: 600px)" srcset="./resources/tiles/post-3-small.svg"><img src="./resources/tiles/post-3.svg" width="50%" alt="Geeky macOS Setup for Productivity, Aug 5, 2024"></picture></a><a href="https://iakovlev.blog/posts/why-i-write-this-blog/"><picture><source media="(max-width: 600px)" srcset="./resources/tiles/post-4-small.svg"><img src="./resources/tiles/post-4.svg" width="50%" alt="Short Introduction, Jul 21, 2024"></picture></a></p>
 <!-- POSTS:END -->
 
 ### Projects
