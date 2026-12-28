@@ -5,15 +5,32 @@ on:
     - cron: '0 0 * * *'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
+concurrency: profile
+
 jobs:
   update-readme-with-blog:
-    name: Update RSS 
+    name: Update tiles
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v2
-      - uses: gautamkrishnar/blog-post-workflow@master
-        with:
-          comment_tag_name: "QSTRND_FEED"
-          feed_list: "https://qstrnd.github.io/feed.xml"
-          commit_message: "Update README with latest blog posts from qstrnd.github.io"
-          gh_token: ${{ secrets.GITHUBTOKEN }}
+      - uses: actions/checkout@v7
+      - name: Draw the tiles
+        run: python3 scripts/update.py
+      - name: Commit the changes
+        run: |
+          git config user.name "blog-post-bot"
+          git config user.email "blog-post-bot@example.com"
+          git add README.md resources/tiles
+          if ! git diff --cached --quiet; then
+            git commit -m "Update the tiles from iakovlev.blog"
+          elif [ $(( ($(date +%s) - $(git log -1 --format=%ct)) / 86400 )) -ge 50 ]; then
+            # GitHub stops scheduled runs after 60 days without commits
+            git commit --allow-empty -m "Keep the daily update running"
+          else
+            echo "Nothing to do"
+            exit 0
+          fi
+          git push

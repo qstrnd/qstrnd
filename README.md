@@ -1,17 +1,16 @@
-![Header](./resources/header.png)
+<p><a href="https://iakovlev.blog/"><picture><source media="(max-width: 600px)" srcset="./resources/header-small.svg"><img src="./resources/header.svg" width="100%" alt="Hi, I'm Andy. Senior software engineer, building for iOS in Hamburg"></picture></a><a href="https://iakovlev.blog/"><picture><source media="(max-width: 600px)" srcset="./resources/link-blog-small.svg"><img src="./resources/link-blog.svg" width="33.3%" alt="Blog"></picture></a><a href="https://www.linkedin.com/in/qstrnd"><picture><source media="(max-width: 600px)" srcset="./resources/link-linkedin-small.svg"><img src="./resources/link-linkedin.svg" width="33.3%" alt="LinkedIn"></picture></a><a href="https://drive.proton.me/urls/A4Y493VZVC#98dDNvhDHphZ"><picture><source media="(max-width: 600px)" srcset="./resources/link-resume-small.svg"><img src="./resources/link-resume.svg" width="33.3%" alt="Résumé"></picture></a></p>
 
-Hi! I'm Andy, an iOS developer.
+### Blog Posts
 
-📑 Here's my latest [résumé](https://drive.proton.me/urls/A4Y493VZVC#98dDNvhDHphZ) if you're hiring.
+<!-- POSTS:START -->
+<p><a href="https://iakovlev.blog/posts/fighting-fraud-on-ios-with-apple-devicecheck/"><picture><source media="(max-width: 600px)" srcset="./resources/tiles/post-1-small.svg"><img src="./resources/tiles/post-1.svg" width="50%" alt="Fighting Fraud on iOS with Apple DeviceCheck, Jan 26, 2026"></picture></a><a href="https://iakovlev.blog/posts/effective-learning/"><picture><source media="(max-width: 600px)" srcset="./resources/tiles/post-2-small.svg"><img src="./resources/tiles/post-2.svg" width="50%" alt="Effective Learning, Feb 19, 2025"></picture></a><a href="https://iakovlev.blog/posts/geeky-macos-setup-for-productivity/"><picture><source media="(max-width: 600px)" srcset="./resources/tiles/post-3-small.svg"><img src="./resources/tiles/post-3.svg" width="50%" alt="Geeky macOS Setup for Productivity, Aug 5, 2024"></picture></a><a href="https://iakovlev.blog/posts/why-i-write-this-blog/"><picture><source media="(max-width: 600px)" srcset="./resources/tiles/post-4-small.svg"><img src="./resources/tiles/post-4.svg" width="50%" alt="Short Introduction, Jul 21, 2024"></picture></a></p>
+<!-- POSTS:END -->
 
-# 📖 Latest Blog posts
+### Projects
 
-<!-- QSTRND_FEED:START -->
-- [Fighting Fraud on iOS with Apple DeviceCheck](https://iakovlev.blog/posts/fighting-fraud-on-ios-with-apple-devicecheck/)
-- [Effective Learning](https://iakovlev.blog/posts/effective-learning/)
-- [Geeky macOS Setup for Productivity](https://iakovlev.blog/posts/geeky-macos-setup-for-productivity/)
-- [Short Introduction](https://iakovlev.blog/posts/why-i-write-this-blog/)
-<!-- QSTRND_FEED:END -->
+<!-- PROJECTS:START -->
+<p><a href="https://iakovlev.blog/filetransfer/"><picture><source media="(max-width: 600px)" srcset="./resources/tiles/project-1-small.svg"><img src="./resources/tiles/project-1.svg" width="50%" alt="FileTransfer, My iOS app, coming soon"></picture></a><a href="https://github.com/qstrnd/DeviceCheck"><picture><source media="(max-width: 600px)" srcset="./resources/tiles/project-2-small.svg"><img src="./resources/tiles/project-2.svg" width="50%" alt="DeviceCheck sample, Swift, client and server"></picture></a></p>
+<!-- PROJECTS:END -->
 
 <!-- # ⚙️ Stats
 
