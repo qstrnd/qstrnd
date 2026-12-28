@@ -29,5 +29,5 @@ jobs:
           # Short summary, cut at a whole word
           item_exec: |
             const words = String(item.summary || '').replace(/\.\.\.$/, '').trim();
-            post.description = words.length > 120 ? words.slice(0, 120).replace(/[\s,.;:]+\S*$/, '') + '…' : words;
+            post.description = words.length > 90 ? words.slice(0, 90).replace(/[\s,.;:]+\S*$/, '') + '…' : words;
           template: '$newline<tr><td nowrap valign="top">$date</td><td width="100%"><a href="$url"><b>$title</b></a><br>$description</td></tr>'
