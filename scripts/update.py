@@ -85,9 +85,8 @@ def wide_tile(name, title, note, icon, colour, ink):
         rows = "".join(f'<text x="{note_at[0]}" y="{note_at[1] + i * step}" font-size="{size}" font-weight="500">{html.escape(row)}</text>'
                        for i, row in enumerate(wrap(note, per_line, 2)))
         svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">'
-               f'<clipPath id="i"><rect x="{x}" y="{y}" width="{side}" height="{side}" rx="{side * .23:.0f}"/></clipPath>'
                f'<rect x="{pad}" y="2" width="{w - 2 * pad}" height="{h - 2 * pad}" rx="{radius}" fill="{colour}"/>'
-               f'<image href="data:image/png;base64,{data}" x="{x}" y="{y}" width="{side}" height="{side}" clip-path="url(#i)"/>'
+               f'<image href="data:image/png;base64,{data}" x="{x}" y="{y}" width="{side}" height="{side}"/>'
                f'<g fill="{ink}" font-family="{FONT}">'
                f'<text x="{title_at[0]}" y="{title_at[1]}" font-size="{title_size}" font-weight="750" letter-spacing="{-title_size / 45:.1f}">{html.escape(title)}</text>'
                f'{rows}</g></svg>\n')
