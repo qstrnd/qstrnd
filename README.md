@@ -1,17 +1,18 @@
-![Header](./resources/header.png)
+<a href="https://iakovlev.blog/"><picture><source media="(max-width: 600px)" srcset="./resources/banner-small.svg"><img src="./resources/banner.svg" width="100%" alt="Andy Iakovlev's blog"></picture></a>
 
-Hi! I'm Andy, an iOS developer.
+## Hi! I'm Andy, a senior software engineer working on iOS
 
-📑 Here's my latest [résumé](https://drive.proton.me/urls/A4Y493VZVC#98dDNvhDHphZ) if you're hiring.
+[Blog](https://iakovlev.blog/) · [LinkedIn](https://www.linkedin.com/in/qstrnd) · [Résumé](https://drive.proton.me/urls/A4Y493VZVC#98dDNvhDHphZ), if you're hiring
 
-# 📖 Latest Blog posts
+## Latest from my blog
 
+Notes on what I learn at work and outside it.
+
+<table>
 <!-- QSTRND_FEED:START -->
-- [Fighting Fraud on iOS with Apple DeviceCheck](https://iakovlev.blog/posts/fighting-fraud-on-ios-with-apple-devicecheck/)
-- [Effective Learning](https://iakovlev.blog/posts/effective-learning/)
-- [Geeky macOS Setup for Productivity](https://iakovlev.blog/posts/geeky-macos-setup-for-productivity/)
-- [Short Introduction](https://iakovlev.blog/posts/why-i-write-this-blog/)
+<tr><td>Placeholder</td></tr>
 <!-- QSTRND_FEED:END -->
+</table>
 
 <!-- # ⚙️ Stats
 

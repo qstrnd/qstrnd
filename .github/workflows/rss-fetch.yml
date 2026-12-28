@@ -5,15 +5,29 @@ on:
     - cron: '0 0 * * *'
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   update-readme-with-blog:
-    name: Update RSS 
+    name: Update RSS
     runs-on: ubuntu-latest
+    env:
+      # The blog's time zone, so dates match the ones on the site
+      TZ: Europe/Berlin
     steps:
-      - uses: actions/checkout@v2
-      - uses: gautamkrishnar/blog-post-workflow@master
+      - uses: actions/checkout@v7
+      - uses: gautamkrishnar/blog-post-workflow@7d88c6958c21b0d0032567cd37f0eb93f1afce8b # 1.9.8
         with:
           comment_tag_name: "QSTRND_FEED"
-          feed_list: "https://qstrnd.github.io/feed.xml"
-          commit_message: "Update README with latest blog posts from qstrnd.github.io"
-          gh_token: ${{ secrets.GITHUBTOKEN }}
+          feed_list: "https://iakovlev.blog/feed.xml"
+          commit_message: "Update README with latest blog posts from iakovlev.blog"
+          # The site can be briefly unavailable, so try again before failing
+          retry_count: 3
+          retry_wait_time: 60
+          date_format: "mmm d, yyyy"
+          # Short summary, cut at a whole word
+          item_exec: |
+            const words = String(item.summary || '').replace(/\.\.\.$/, '').trim();
+            post.description = words.length > 120 ? words.slice(0, 120).replace(/[\s,.;:]+\S*$/, '') + '…' : words;
+          template: '$newline<tr><td nowrap valign="top">$date</td><td width="100%"><a href="$url"><b>$title</b></a><br>$description</td></tr>'
