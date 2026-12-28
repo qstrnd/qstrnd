@@ -34,3 +34,14 @@ jobs:
             exit 0
           fi
           git push
+      - name: Update the résumé download
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FILE: Andrei-Iakovlev-Resume.pdf
+        run: |
+          mkdir new old
+          curl -fsSL --retry 3 --retry-all-errors --retry-delay 60 -o "new/$FILE" "https://iakovlev.blog/assets/resume/$FILE"
+          head -c 5 "new/$FILE" | grep -q '%PDF-'
+          gh release view resume >/dev/null 2>&1 || gh release create resume --title "Résumé" --notes "The file behind the Résumé button on my profile."
+          gh release download resume -p "$FILE" -D old || true
+          cmp -s "new/$FILE" "old/$FILE" || gh release upload resume "new/$FILE" --clobber
