@@ -1,5 +1,5 @@
 """Draws the post and project tiles and lists them in README.md. Standard library only."""
-import html, re, sys, time, urllib.request
+import base64, html, re, sys, time, urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date
 from pathlib import Path
@@ -7,10 +7,10 @@ from pathlib import Path
 FEED = "https://iakovlev.blog/feed.xml"
 MAX_POSTS = 4
 POST_COLOURS = ["#ffd23f", "#ff8f7c", "#6fe3c4", "#ff9ccf"]
-# title, line below it, link, background, text colour
+# title, short description, link, icon in resources, background, text colour; each gets a wide tile
 PROJECTS = [
-    ("FileTransfer", "My iOS app, coming soon", "https://iakovlev.blog/filetransfer/", "#8b6cff", "#ffffff"),
-    ("DeviceCheck sample", "Swift, client and server", "https://github.com/qstrnd/DeviceCheck", "#c3efff", "#0c1a30"),
+    ("FileTransfer", "Send photos, videos, files and text directly between iPhone, iPad and Mac",
+     "https://iakovlev.blog/filetransfer/", "filetransfer.png", "#8b6cff", "#ffffff"),
 ]
 INK = "#0c1a30"
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
@@ -78,10 +78,29 @@ def tile(name, title, note, colour, ink):
     draw("-small", 212, 150, 3, 18, 17, 19, 23, 14, 18)
 
 
-def markup(name, title, note, link):
+def wide_tile(name, title, note, icon, colour, ink):
+    data = base64.b64encode((ROOT / "resources" / icon).read_bytes()).decode()
+
+    def draw(suffix, w, h, pad, radius, side, x, y, title_at, title_size, note_at, size, step, per_line):
+        rows = "".join(f'<text x="{note_at[0]}" y="{note_at[1] + i * step}" font-size="{size}" font-weight="500">{html.escape(row)}</text>'
+                       for i, row in enumerate(wrap(note, per_line, 2)))
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">'
+               f'<clipPath id="i"><rect x="{x}" y="{y}" width="{side}" height="{side}" rx="{side * .23:.0f}"/></clipPath>'
+               f'<rect x="{pad}" y="2" width="{w - 2 * pad}" height="{h - 2 * pad}" rx="{radius}" fill="{colour}"/>'
+               f'<image href="data:image/png;base64,{data}" x="{x}" y="{y}" width="{side}" height="{side}" clip-path="url(#i)"/>'
+               f'<g fill="{ink}" font-family="{FONT}">'
+               f'<text x="{title_at[0]}" y="{title_at[1]}" font-size="{title_size}" font-weight="750" letter-spacing="{-title_size / 45:.1f}">{html.escape(title)}</text>'
+               f'{rows}</g></svg>\n')
+        (TILES / f"{name}{suffix}.svg").write_text(svg, encoding="utf-8")
+
+    draw("", 848, 196, 5, 28, 124, 36, 33, (188, 77), 38, (189, 115), 24, 32, 50)
+    draw("-small", 424, 176, 5, 28, 68, 26, 23, (110, 67), 30, (27, 122), 19, 25, 42)
+
+
+def markup(name, title, note, link, width):
     path = f"./resources/tiles/{name}"
     return (f'<a href="{html.escape(link)}"><picture><source media="(max-width: 600px)" srcset="{path}-small.svg">'
-            f'<img src="{path}.svg" width="50%" alt="{html.escape(f"{title}, {note}")}"></picture></a>')
+            f'<img src="{path}.svg" width="{width}" alt="{html.escape(f"{title}, {note}")}"></picture></a>')
 
 
 def fill(readme, tag, tiles):
@@ -95,24 +114,23 @@ def fill(readme, tag, tiles):
 
 def main():
     posts = read_posts(fetch(sys.argv[1] if len(sys.argv) > 1 else FEED))
-    items = {"POSTS": [], "PROJECTS": []}
-    for i, (title, link, day) in enumerate(posts):
-        items["POSTS"].append((f"post-{i + 1}", title, f"{day:%b} {day.day}, {day.year}", link, POST_COLOURS[i % len(POST_COLOURS)], INK))
-    for i, (title, note, link, colour, ink) in enumerate(PROJECTS):
-        items["PROJECTS"].append((f"project-{i + 1}", title, note, link, colour, ink))
+    posts = [(f"post-{i + 1}", title, f"{day:%b} {day.day}, {day.year}", link, POST_COLOURS[i % len(POST_COLOURS)])
+             for i, (title, link, day) in enumerate(posts)]
+    projects = [(f"project-{i + 1}", *project) for i, project in enumerate(PROJECTS)]
 
     readme = (ROOT / "README.md").read_text(encoding="utf-8")
-    for tag, group in items.items():
-        readme = fill(readme, tag, [markup(name, title, note, link) for name, title, note, link, _, _ in group])
+    readme = fill(readme, "POSTS", [markup(name, title, note, link, "50%") for name, title, note, link, _ in posts])
+    readme = fill(readme, "PROJECTS", [markup(name, title, note, link, "100%") for name, title, note, link, *_ in projects])
 
     TILES.mkdir(parents=True, exist_ok=True)
     for old in TILES.glob("*.svg"):
         old.unlink()
-    for group in items.values():
-        for name, title, note, _, colour, ink in group:
-            tile(name, title, note, colour, ink)
+    for name, title, note, _, colour in posts:
+        tile(name, title, note, colour, INK)
+    for name, title, note, _, icon, colour, ink in projects:
+        wide_tile(name, title, note, icon, colour, ink)
     (ROOT / "README.md").write_text(readme, encoding="utf-8")
-    print(f"{len(posts)} posts, {len(PROJECTS)} projects")
+    print(f"{len(posts)} posts, {len(projects)} projects")
 
 
 if __name__ == "__main__":

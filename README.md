@@ -9,7 +9,7 @@
 ### Projects
 
 <!-- PROJECTS:START -->
-<p><a href="https://iakovlev.blog/filetransfer/"><picture><source media="(max-width: 600px)" srcset="./resources/tiles/project-1-small.svg"><img src="./resources/tiles/project-1.svg" width="50%" alt="FileTransfer, My iOS app, coming soon"></picture></a><a href="https://github.com/qstrnd/DeviceCheck"><picture><source media="(max-width: 600px)" srcset="./resources/tiles/project-2-small.svg"><img src="./resources/tiles/project-2.svg" width="50%" alt="DeviceCheck sample, Swift, client and server"></picture></a></p>
+<p><a href="https://iakovlev.blog/filetransfer/"><picture><source media="(max-width: 600px)" srcset="./resources/tiles/project-1-small.svg"><img src="./resources/tiles/project-1.svg" width="100%" alt="FileTransfer, Send photos, videos, files and text directly between iPhone, iPad and Mac"></picture></a></p>
 <!-- PROJECTS:END -->
 
 <!-- # ⚙️ Stats
