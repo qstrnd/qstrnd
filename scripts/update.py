@@ -11,6 +11,8 @@ POST_COLOURS = ["#ffd23f", "#ff8f7c", "#6fe3c4", "#ff9ccf"]
 PROJECTS = [
     ("FileTransfer", "Send photos, videos, files and text directly between iPhone, iPad and Mac",
      "https://iakovlev.blog/filetransfer/", "filetransfer.png", "#8b6cff", "#ffffff"),
+    ("Lamp Control", "Control Smart Life lamps from your iPhone over Wi-Fi, without the cloud",
+     "https://github.com/qstrnd/LampControl", "lampcontrol.png", "#ff5f6d", "#ffffff"),
 ]
 INK = "#0c1a30"
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"
