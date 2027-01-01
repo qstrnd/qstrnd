@@ -10,9 +10,11 @@ POST_COLOURS = ["#ffd23f", "#ff8f7c", "#6fe3c4", "#ff9ccf"]
 # title, short description, link, icon in resources, background, text colour; each gets a wide tile
 PROJECTS = [
     ("FileTransfer", "Send photos, videos, files and text directly between iPhone, iPad and Mac",
-     "https://iakovlev.blog/filetransfer/", "filetransfer.png", "#8b6cff", "#ffffff"),
+     "https://iakovlev.blog/filetransfer/", "filetransfer.png", "#2f7bff", "#ffffff"),
     ("Lamp Control", "Control Smart Life lamps from your iPhone over Wi-Fi, without the cloud",
-     "https://github.com/qstrnd/LampControl", "lampcontrol.png", "#ff5f6d", "#ffffff"),
+     "https://github.com/qstrnd/LampControl", "lampcontrol.png", "#8b6cff", "#ffffff"),
+    ("Nounce", "Hear a word, say it, and see how closely your pronunciation matches",
+     "https://github.com/qstrnd/Nounce", "nounce.png", "#ff5f6d", "#ffffff"),
 ]
 INK = "#0c1a30"
 FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif"

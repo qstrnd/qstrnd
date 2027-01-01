@@ -9,7 +9,7 @@
 ### Projects
 
 <!-- PROJECTS:START -->
-<p><a href="https://iakovlev.blog/filetransfer/"><picture><source media="(max-width: 600px)" srcset="./resources/tiles/project-1-small.svg"><img src="./resources/tiles/project-1.svg" width="100%" alt="FileTransfer, Send photos, videos, files and text directly between iPhone, iPad and Mac"></picture></a><a href="https://github.com/qstrnd/LampControl"><picture><source media="(max-width: 600px)" srcset="./resources/tiles/project-2-small.svg"><img src="./resources/tiles/project-2.svg" width="100%" alt="Lamp Control, Control Smart Life lamps from your iPhone over Wi-Fi, without the cloud"></picture></a></p>
+<p><a href="https://iakovlev.blog/filetransfer/"><picture><source media="(max-width: 600px)" srcset="./resources/tiles/project-1-small.svg"><img src="./resources/tiles/project-1.svg" width="100%" alt="FileTransfer, Send photos, videos, files and text directly between iPhone, iPad and Mac"></picture></a><a href="https://github.com/qstrnd/LampControl"><picture><source media="(max-width: 600px)" srcset="./resources/tiles/project-2-small.svg"><img src="./resources/tiles/project-2.svg" width="100%" alt="Lamp Control, Control Smart Life lamps from your iPhone over Wi-Fi, without the cloud"></picture></a><a href="https://github.com/qstrnd/Nounce"><picture><source media="(max-width: 600px)" srcset="./resources/tiles/project-3-small.svg"><img src="./resources/tiles/project-3.svg" width="100%" alt="Nounce, Hear a word, say it, and see how closely your pronunciation matches"></picture></a></p>
 <!-- PROJECTS:END -->
 
 <!-- # ⚙️ Stats
